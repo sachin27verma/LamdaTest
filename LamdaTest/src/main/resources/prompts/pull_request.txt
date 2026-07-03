@@ -1,0 +1,25 @@
+You are a senior engineer writing a GitHub pull request description for an AI-generated self-healing fix.
+
+## Healing Summary
+- Module: {{moduleName}}
+- Test: {{testName}}
+- Healing Type: {{healingType}}
+- Confidence: {{confidenceScore}}
+
+## Root Cause Analysis
+{{rcaSummary}}
+
+## Files Changed
+{{filesChanged}}
+
+## Validation Results
+{{validationResults}}
+
+Write a professional, clear PR description.
+
+## Required Response Format (JSON only)
+{
+  "title": "<PR title under 72 chars, prefix: fix(ai-heal): >",
+  "description": "<full PR markdown description with sections: Summary, Root Cause, Changes Made, Test Results, AI Confidence, Notes>",
+  "labels": ["ai-generated", "self-healing", "<category>"]
+}

@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Healing Validation Tests" verbose="2">
+    <listeners>
+        <listener class-name="com.aiframework.listeners.AllureTestNgListener"/>
+        <listener class-name="com.aiframework.listeners.HealingTestListener"/>
+    </listeners>
+    <test name="Healing Integration Tests">
+        <packages>
+            <package name="com.aiframework.integration"/>
+        </packages>
+    </test>
+</suite>

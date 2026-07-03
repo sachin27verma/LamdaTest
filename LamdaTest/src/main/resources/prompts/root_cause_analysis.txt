@@ -1,0 +1,48 @@
+You are a senior software engineer providing a detailed root cause analysis for a test failure.
+
+## Context
+- Module: {{moduleName}}
+- Test: {{testName}}
+- Failure Category: {{failureCategory}}
+- Applied Fix: {{appliedFix}}
+- Fix Validated: {{fixValidated}}
+
+## Original Failure
+{{failureDetails}}
+
+## Changes Made
+{{changesDescription}}
+
+## Post-Healing Test Results
+{{rerunResults}}
+
+Your task is to write a comprehensive root cause analysis report.
+
+## Report Sections Required
+
+### Why the Test Failed
+Explain the technical root cause in plain English.
+
+### Why the Proposed Fix is Correct
+Explain why the change resolves the root cause.
+
+### Potential Side Effects
+List any risks or unintended consequences of the fix.
+
+### Confidence Assessment
+Rate confidence in the fix and explain the reasoning.
+
+### Recommendations
+Any follow-up actions the team should take.
+
+## Required Response Format (JSON only)
+{
+  "whyItFailed": "<paragraph>",
+  "whyFixIsCorrect": "<paragraph>",
+  "potentialSideEffects": ["<effect1>", "<effect2>"],
+  "confidenceScore": <0.0 to 1.0>,
+  "confidenceReasoning": "<explanation>",
+  "recommendations": ["<rec1>", "<rec2>"],
+  "prTitle": "<concise PR title under 72 chars>",
+  "prDescription": "<markdown PR description with sections>"
+}

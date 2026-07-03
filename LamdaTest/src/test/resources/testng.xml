@@ -1,0 +1,28 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AI Test Framework - Full Suite" verbose="2" parallel="classes" thread-count="4">
+
+    <listeners>
+        <listener class-name="com.aiframework.listeners.AllureTestNgListener"/>
+        <listener class-name="com.aiframework.listeners.HealingTestListener"/>
+        <listener class-name="com.aiframework.listeners.CorrelationIdListener"/>
+    </listeners>
+
+    <test name="UI Tests">
+        <packages>
+            <package name="com.aiframework.ui"/>
+        </packages>
+    </test>
+
+    <test name="API Tests">
+        <packages>
+            <package name="com.aiframework.api"/>
+        </packages>
+    </test>
+
+    <test name="Integration Tests">
+        <packages>
+            <package name="com.aiframework.integration"/>
+        </packages>
+    </test>
+
+</suite>

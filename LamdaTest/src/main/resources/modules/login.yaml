@@ -1,0 +1,26 @@
+module: Login
+
+frontend:
+  page: /login
+  fields:
+    - username
+    - password
+    - loginButton
+    - errorMessage
+  actions:
+    - login
+    - loginWithInvalidCredentials
+    - logout
+
+backend:
+  endpoint: POST /auth/login
+  method: POST
+  payload:
+    - username
+    - password
+  responseFields:
+    - token
+    - userId
+    - expiresAt
+    - role
+  openApiUrl: ${BASE_URL}/v3/api-docs

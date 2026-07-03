@@ -1,0 +1,47 @@
+You are an expert Playwright test automation engineer.
+
+A UI test has failed because a page element locator is no longer valid.
+Your task is to analyse the current DOM and suggest a new, robust locator.
+
+## Test Context
+- Module: {{moduleName}}
+- Test Name: {{testName}}
+- Page URL: {{pageUrl}}
+- Page Object Class: {{pageObjectClass}}
+
+## Failed Locator
+{{failedLocator}}
+
+## Previous Successful DOM (abbreviated)
+{{previousDom}}
+
+## Current DOM Snapshot
+{{currentDom}}
+
+## Screenshot Path
+{{screenshotPath}}
+
+## Memory: Previously Successful Fixes
+{{memoryContext}}
+
+## Locator Strategy Priority (use in this order)
+1. data-testid attribute  → [data-testid="..."]
+2. ARIA role + accessible name  → role=button[name="Submit"]
+3. Unique text content  → text="Login"
+4. CSS with unique semantic class  → .btn-primary
+5. XPath only as last resort
+
+## Rules
+- Prefer locators that survive minor HTML changes
+- Avoid index-based locators like nth-child unless no alternative
+- The locator must uniquely identify the element
+- Use Playwright locator syntax
+
+## Required Response Format (JSON only)
+{
+  "newLocator": "<Playwright locator string>",
+  "locatorType": "<data-testid|role|text|css|xpath>",
+  "explanation": "<why this locator is correct and robust>",
+  "confidenceScore": <0.0 to 1.0>,
+  "alternativeLocators": ["<alt1>", "<alt2>"]
+}

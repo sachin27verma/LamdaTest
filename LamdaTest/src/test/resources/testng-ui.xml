@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="UI Tests" verbose="2" parallel="classes" thread-count="2">
+    <listeners>
+        <listener class-name="com.aiframework.listeners.AllureTestNgListener"/>
+        <listener class-name="com.aiframework.listeners.HealingTestListener"/>
+    </listeners>
+    <test name="UI Tests">
+        <packages>
+            <package name="com.aiframework.ui"/>
+        </packages>
+    </test>
+</suite>

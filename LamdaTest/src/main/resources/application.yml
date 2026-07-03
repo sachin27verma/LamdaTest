@@ -1,0 +1,103 @@
+spring:
+  application:
+    name: ai-test-framework
+  main:
+    allow-bean-definition-overriding: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.aiframework: DEBUG
+    com.microsoft.playwright: INFO
+    org.springframework.cloud.openfeign: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{correlationId}] %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{correlationId}] %logger{36} - %msg%n"
+  file:
+    name: logs/ai-test-framework.log
+
+framework:
+
+  llm:
+    # Switch provider: openai | claude | gemini
+    provider: openai
+
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4o
+      base-url: https://api.openai.com/v1
+      temperature: 0.2
+      max-tokens: 4096
+      timeout-seconds: 60
+
+    claude:
+      api-key: ${CLAUDE_API_KEY:}
+      model: claude-3-5-sonnet-20241022
+      base-url: https://api.anthropic.com
+      temperature: 0.2
+      max-tokens: 4096
+      timeout-seconds: 60
+
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: gemini-1.5-pro
+      base-url: https://generativelanguage.googleapis.com
+      temperature: 0.2
+      max-tokens: 4096
+      timeout-seconds: 60
+
+  playwright:
+    browser-type: chromium
+    headless: true
+    tracing: true
+    screenshots: true
+    videos: false
+    default-timeout-ms: 30000
+    navigation-timeout-ms: 60000
+    base-url: ${BASE_URL:https://example.com}
+    screenshot-dir: target/screenshots
+    trace-dir: target/traces
+    video-dir: target/videos
+
+  git:
+    repo-path: ${GIT_REPO_PATH:.}
+    default-branch: ${GIT_DEFAULT_BRANCH:main}
+    author-name: AI Test Framework
+    author-email: ai@testframework.com
+
+  github:
+    token: ${GITHUB_TOKEN:}
+    owner: ${GITHUB_OWNER:}
+    repo: ${GITHUB_REPO:}
+    api-base-url: https://api.github.com
+
+  healing:
+    enabled: true
+    max-healing-attempts: 3
+    min-confidence-threshold: 0.70
+    auto-commit: true
+    auto-create-pr: true
+
+  reporting:
+    allure-results-dir: target/allure-results
+    report-dir: target/allure-report
+    attach-screenshots: true
+    attach-dom-snapshots: true
+    attach-healing-log: true
+
+  memory:
+    file-path: target/ai-memory.json
+
+  source-dir: src/main/java
+  test-source-dir: src/test/java
+  base-package: com.aiframework
+
+feign:
+  client:
+    config:
+      default:
+        connect-timeout: 10000
+        read-timeout: 60000
+        logger-level: FULL

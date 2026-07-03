@@ -1,0 +1,51 @@
+You are an expert API test automation engineer.
+
+An API test has failed due to a schema or endpoint mismatch.
+Your task is to analyse the failure and generate the exact code fix.
+
+## Test Context
+- Module: {{moduleName}}
+- Test Name: {{testName}}
+- Feign Client Class: {{feignClientClass}}
+- Endpoint: {{endpoint}}
+
+## Failure Details
+{{errorMessage}}
+
+## Actual Response Body
+{{responseBody}}
+
+## Current DTO Class
+{{dtoCode}}
+
+## Current Feign Client Code
+{{feignClientCode}}
+
+## OpenAPI Specification (if available)
+{{openApiSpec}}
+
+## Memory: Previously Successful Fixes
+{{memoryContext}}
+
+## Analysis Tasks
+1. Identify the exact mismatch (field renamed, missing field, type changed, endpoint moved)
+2. Determine whether to fix the DTO, the Feign client, or both
+3. Generate the corrected Java code
+
+## Required Response Format (JSON only)
+{
+  "healingType": "<FIELD_RENAME|FIELD_ADD|FIELD_REMOVE|TYPE_CHANGE|ENDPOINT_CHANGE|PAYLOAD_CHANGE>",
+  "rootCause": "<precise explanation of the mismatch>",
+  "confidenceScore": <0.0 to 1.0>,
+  "dtoChanges": {
+    "required": <true|false>,
+    "originalCode": "<original snippet>",
+    "fixedCode": "<fixed snippet>"
+  },
+  "feignClientChanges": {
+    "required": <true|false>,
+    "originalCode": "<original snippet>",
+    "fixedCode": "<fixed snippet>"
+  },
+  "explanation": "<detailed explanation of all changes>"
+}
